@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Kasidate Saeaeung – Portfolio</title>
+  <meta name="description" content="Portfolio ของ Kasidate Saeaeung – Front-End Developer และ UI/UX Enthusiast" />
+  <link rel="stylesheet" href="https://www.w3schools.com/w3css/5/w3.css" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Montserrat:300,400,600,700&display=swap" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" />
+  <style>
+    :root { --brand:#0ea5e9; --ink:#e5e7eb; --navW:120px; }
+
+    html,body,h1,h2,h3,h4,h5,h6{font-family:"Montserrat",sans-serif}
+    html{scroll-behavior:smooth}
+    body{background:#0b0f19; margin:0; padding:0;}
+
+
+    @supports(padding:max(0px)){
+      body{ padding-left:env(safe-area-inset-left); padding-right:env(safe-area-inset-right); }
+    }
+
+    .w3-row-padding img{margin-bottom:12px}
+
+
+    .w3-sidebar{width:var(--navW);background:#111722}
+    #main{margin-left:var(--navW)}
+    @media only screen and (max-width:600px){#main{margin-left:0}}
+
+    .brand-text{color:var(--brand)!important}
+    .chip{display:inline-block;padding:.25rem .6rem;border:1px solid rgba(255,255,255,.15);border-radius:999px;font-size:.78rem}
+    .w3-progress-container{background:#111722;border-radius:999px;overflow:hidden}
+    .w3-progressbar{background:linear-gradient(90deg,var(--brand),#38bdf8)}
+
+    .cover-img{object-fit:cover;width:100%;height:100%}
+    .card-hover{transition:transform .25s ease, box-shadow .25s ease}
+    .card-hover:hover{transform:translateY(-4px);box-shadow:0 12px 30px rgba(0,0,0,.35)}
+    .section{padding:64px 0}
+
+    .card-hover{background:#0e1422;border:1px solid rgba(255,255,255,.06);transition:transform .22s ease, box-shadow .22s ease, border-color .22s ease}
+    .card-hover:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(0,0,0,.35);border-color:rgba(255,255,255,.12)}
+
+   
+    .proj-img-wrap{
+      width:100%;
+      aspect-ratio:16/9; 
+      overflow:hidden;
+      border-top-left-radius:12px;border-top-right-radius:12px;
+    }
+    .proj-img-wrap .hover-zoom{display:block;width:100%;height:100%;object-fit:cover;transition:transform .25s ease}
+    .card-hover:hover .hover-zoom{transform:scale(1.045)}
+
+    .contact-heading{
+      text-align:center;
+      color:#1e3a8a;            
+      font-weight:800;
+      margin-bottom:8px;
+    }
+    .contact-heading::after{
+      content:"";
+      display:block;
+      width:64px;height:4px;margin:10px auto 0;
+      background: var(--brand);border-radius:999px;
+    }
+    .contact-card{
+      background:#f3f6fb;color:#0b1220;border-radius:16px;padding:24px 28px;
+      box-shadow:0 8px 24px rgba(0,0,0,.12);max-width:700px;margin:0 auto;
+    }
+    .contact-item{display:flex;align-items:center;gap:14px;margin:14px 0;}
+    .icon-badge{width:40px;height:40px;border-radius:8px;display:grid;place-items:center;color:#fff;font-size:20px;}
+    .badge-user{background:#2563eb;} .badge-gmail{background:#ea4335;}
+    .badge-phone{background:#16a34a;} .badge-line{background:#06C755;}
+    .contact-card a{color:#2563eb;text-decoration:underline;}
+
+   
+    .projects-grid{
+      display:grid;
+      grid-template-columns:1fr; 
+      gap:16px;
+    }
+    @media (min-width:600px){
+      .projects-grid{ grid-template-columns:repeat(2, minmax(0,1fr)); }
+    }
+    @media (min-width:992px){
+      .projects-grid{ grid-template-columns:repeat(3, minmax(0,1fr)); }
+    }
+  
+    @media (orientation: landscape) and (max-height: 480px){
+      .projects-grid{ grid-template-columns:repeat(2, minmax(0,1fr)); }
+    }
+
+ 
+    @media (orientation: landscape) and (max-height: 480px){
+    
+      .w3-sidebar{ display:none !important; }
+      #main{ margin-left:0 !important; }
+
+      
+      #myNavbar{ display:block !important; }
+
+      .section{ padding:40px 0; }
+      .w3-jumbo{ font-size:34px; line-height:1.15; }
+      .w3-large{ font-size:14px; }
+      .contact-card{ padding:18px 20px; }
+    }
+
+ 
+    @media (orientation: portrait) and (max-width: 480px){
+      .section{ padding:48px 0; }
+      .w3-jumbo{ font-size:32px; }
+    }
+  </style>
+</head>
+<body class="w3-black">
+
+  <!-- ปุ่มข้าง  -->
+  <nav class="w3-sidebar w3-bar-block w3-small w3-hide-small w3-center">
+    <a href="#home" class="w3-bar-item w3-button w3-padding-large w3-black" aria-label="Home">
+      <i class="fa fa-home w3-xxlarge"></i><p>HOME</p>
+    </a>
+    <a href="#about" class="w3-bar-item w3-button w3-padding-large w3-hover-black" aria-label="About">
+      <i class="fa fa-user w3-xxlarge"></i><p>ABOUT</p>
+    </a>
+    <a href="#projects" class="w3-bar-item w3-button w3-padding-large w3-hover-black" aria-label="Projects">
+      <i class="fa fa-code w3-xxlarge"></i><p>PROJECTS</p>
+    </a>
+    <a href="#contact" class="w3-bar-item w3-button w3-padding-large w3-hover-black" aria-label="Contact">
+      <i class="fa fa-envelope w3-xxlarge"></i><p>CONTACT</p>
+    </a>
+  </nav>
+
+  <!-- ปุ่มบน มือถือ-->
+  <div class="w3-top w3-hide-large w3-hide-medium" id="myNavbar">
+    <div class="w3-bar w3-black w3-opacity w3-hover-opacity-off w3-center w3-small">
+      <a href="#home" class="w3-bar-item w3-button" style="width:25%!important">HOME</a>
+      <a href="#about" class="w3-bar-item w3-button" style="width:25%!important">ABOUT</a>
+      <a href="#projects" class="w3-bar-item w3-button" style="width:25%!important">PROJECTS</a>
+      <a href="#contact" class="w3-bar-item w3-button" style="width:25%!important">CONTACT</a>
+    </div>
+  </div>
+
+  <div class="w3-padding-large" id="main">
+
+    <!-- หน้าhome -->
+    <header class="w3-container w3-center section" id="home">
+      <h1 class="w3-jumbo w3-text-white w3-animate-top" style="letter-spacing:.5px">
+        KASIDATE SAEAEUNG
+      </h1>
+      <p class="w3-large w3-text-grey">Hello, my name is Kasidate — Let me introduce myself.</p>
+      <div class="w3-content" style="max-width:980px">
+        <img class="w3-image card-hover" src="img/Me.jpg" alt="Kasidate portrait" width="300" height="250" style="border-radius:14px" />
+      </div>
+      <div class="w3-margin-top">
+        <span class="chip">Python</span>
+        <span class="chip">Java</span>
+        <span class="chip">SQL</span>
+        <span class="chip">HTML</span>
+        <span class="chip">Flutter</span>
+      </div>
+    </header>
+
+    <!-- หน้า About -->
+    <section class="w3-content w3-text-grey section" id="about" style="max-width:900px">
+      <h2 class="w3-text-light-grey">About Me</h2>
+      <hr style="width:200px" class="w3-opacity" />
+      <div class="w3-section w3-text-white">
+        <p><i class="fa fa-user fa-fw w3-text-white w3-xxlarge w3-margin-right"></i> ชื่อ-สกุล : กษิดิ์เดช แซ่อึ้ง</p>
+        <p><i class="fa fa-id-card fa-fw w3-text-white w3-xxlarge w3-margin-right"></i> ชื่อเล่น : กัส</p>
+        <p><i class="fa fa-birthday-cake fa-fw w3-text-white w3-xxlarge w3-margin-right"></i> วันเกิด : 17 ตุลาคม 2003</p>
+        <p><i class="fa fa-hourglass-half fa-fw w3-text-white w3-xxlarge w3-margin-right"></i> อายุ : 21</p>
+        <p><i class="fa fa-university fa-fw w3-text-white w3-xxlarge w3-margin-right"></i> มหาวิทยาลัย : มหาวิทยาลัยกรุงเทพ</p>
+        <p><i class="fa fa-graduation-cap fa-fw w3-text-white w3-xxlarge w3-margin-right"></i> คณะ : เทคโนโลยีสารสนเทศ</p>
+        <p><i class="fa fa-code fa-fw w3-text-white w3-xxlarge w3-margin-right"></i> สาขา : วิทยาการคอมพิวเตอร์ (CS)</p>
+      </div>
+    </section>
+
+    <!-- หน้า Projects -->
+    <section class="w3-content section" id="projects" style="max-width:1100px">
+      <h2 class="w3-text-light-grey">Projects</h2>
+      <hr style="width:200px" class="w3-opacity" />
+
+      <div class="projects-grid">
+
+        <!-- ThaiFoodClassifier -->
+        <article class="w3-card-4 w3-round-large card-hover" aria-label="ThaiFoodClassifier project card">
+          <div class="proj-img-wrap">
+            <img src="img/aire.png" alt="ThaiFoodClassifier screenshot" class="hover-zoom" loading="lazy" decoding="async">
+          </div>
+          <div class="w3-container w3-padding">
+            <h3 class="w3-text-white" style="margin:8px 0">ThaiFoodClassifier</h3>
+            <p class="w3-text-grey">จำแนกอาหารไทย 20 ชนิด ด้วย CNN (MobileNet)</p>
+            <p class="w3-margin-0"><span class="chip">TensorFlow</span> <span class="chip">CNN</span></p>
+            <div class="w3-margin-top">
+            </div>
+          </div>
+        </article>
+
+        <!-- Uniamx -->
+        <article class="w3-card-4 w3-round-large card-hover" aria-label="Uniamx Flutter App">
+          <div class="proj-img-wrap">
+            <img src="img/Unimax.png" alt="Uniamx Flutter App" class="hover-zoom" loading="lazy" decoding="async">
+          </div>
+          <div class="w3-container w3-padding">
+            <h3 class="w3-text-white" style="margin:8px 0">Uniamx</h3>
+            <p class="w3-text-grey">แอปจองตั๋วหนัง Flutter + Firebase Auth/DB</p>
+            <p class="w3-margin-0">
+              <span class="chip">Flutter</span> <span class="chip">Firebase</span>
+            </p>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- หน้า Contact -->
+    <section class="w3-content section" id="contact" style="max-width:900px">
+      <h2 class="contact-heading">Contact</h2>
+
+      <div class="contact-card">
+        <div class="contact-item">
+          <span class="icon-badge badge-user"><i class="fa fa-user"></i></span>
+          <p class="w3-margin-0"><b>Name:</b> Kasidate Saeaeung</p>
+        </div>
+
+        <div class="contact-item">
+          <span class="icon-badge badge-gmail"><i class="fa fa-google"></i></span>
+          <p class="w3-margin-0"><b>Email:</b>
+            <a href="mailto:kasidate.saeaeung@gmail.com">kasidate.saeaeung@gmail.com</a>
+          </p>
+        </div>
+
+        <div class="contact-item">
+          <span class="icon-badge badge-phone"><i class="fa fa-phone"></i></span>
+          <p class="w3-margin-0"><b>Phone:</b>
+            <a href="tel:0946499112">094-649-9112</a>
+          </p>
+        </div>
+
+        <div class="contact-item">
+          <span class="icon-badge badge-line"><i class="fa fa-comment"></i></span>
+          <p class="w3-margin-0"><b>Line:</b>
+            <a href="https://line.me/ti/p/~focushh" target="_blank" rel="noopener">focushh</a>
+          </p>
+        </div>
+      </div>
+    </section>
+
+  </div> 
+
+  <script>
+    (function(){
+      const ids = ['home','about','projects','contact'];
+      const sections = ids.map(id => document.getElementById(id)).filter(Boolean);
+      const links = [...document.querySelectorAll('.w3-sidebar .w3-bar-item, #myNavbar .w3-bar-item')].filter(a => a.hash);
+
+  
+      links.forEach(a=>{
+        a.addEventListener('click', e=>{
+          const el = document.querySelector(a.hash);
+          if(el){ e.preventDefault(); el.scrollIntoView({behavior:'smooth', block:'start'}); }
+        });
+      });
+
+
+      const setActive = (id) => {
+        links.forEach(a=>{
+          const t = (a.hash||'').slice(1);
+          if(t===id){ a.classList.add('w3-black'); a.setAttribute('aria-current','page'); }
+          else { a.classList.remove('w3-black'); a.removeAttribute('aria-current'); }
+        });
+      };
+
+      const io = new IntersectionObserver(entries=>{
+        entries.forEach(entry=>{
+          if(entry.isIntersecting){
+            setActive(entry.target.id);
+            try{ history.replaceState(null,'','#'+entry.target.id); }catch(e){}
+          }
+        });
+      }, {threshold:0.6});
+
+      sections.forEach(sec=>io.observe(sec));
+      setActive('home');
+    })();
+  </script>
+</body>
+</html>
